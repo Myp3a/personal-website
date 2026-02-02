@@ -1,3 +1,5 @@
+import {TweenMax, TimelineMax} from "/src/TweenMax.min.js";
+
 let kitty = () => {
 	const cat = document.querySelector('.cat');
 	const body = document.querySelector('.body');
