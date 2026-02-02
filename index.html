@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gaywebsite</title>
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/kitty.css">
+  </head>
+  <body>
+    <div class="loader-bg">
+      <div class="kitty-loader">
+        <div class="logo">Konstantin Shkel</div>
+        <div class="animation-wrapper">
+            <div class="cat-wrapper">
+                <svg class="cat" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 207.68 163.77" preserveAspectRatio="none">
+                  <title>cat</title>
+                  <g class="body">
+                    <circle class="body-backcircle" cx="76.86" cy="83.31" r="45.5"/>
+                    <circle class="body-frontcircle" cx="150.86" cy="83.31" r="45.5"/>
+                    <rect class="body-between" x="74.65" y="37.89" width="83.04" height="90.61"/>
+                  </g>
+                  <circle class="head" cx="161.76" cy="52.75" r="45.92"/>
+                  <g class="eyes">
+                    <circle class="eyes-l" cx="153.51" cy="46.5" r="8.25"/>
+                    <circle class="eyes-r" cx="185.76" cy="46.5" r="8.25"/>
+                  </g>
+                  <g class="ears">
+                    <polygon class="ears-l" points="132.76 19 132.76 0 149.55 8.81 132.76 19"/>
+                    <polygon class="ears-r" points="179.44 11.2 197 4.06 195.16 22.9 179.44 11.2"/>
+                  </g>
+                  <rect class="tail" x="-11" y="32.87" width="107" height="20" rx="9.58" ry="9.58" transform="translate(41.19 -18.41) rotate(45)"/>
+                  <g class="backlegs">
+                    <path class="backlegs1" d="M74,124.85a6,6,0,0,0-4.7-7.07l-4.41-.89a6,6,0,0,0-7.07,4.7l-6.31,31.35a8.25,8.25,0,1,0,15.64,5,5.94,5.94,0,0,0,.44-1.33Z" transform="translate(-1.58 -0.92)"/>
+                    <path class="backlegs2" d="M88.22,125.86a6,6,0,0,0-4.38-7.27l-4.37-1.08a6,6,0,0,0-7.27,4.38l-7.69,31a8.25,8.25,0,1,0,15.41,5.72,5.94,5.94,0,0,0,.5-1.31Z" transform="translate(-1.58 -0.92)"/>
+                  </g>
+                  <g class="frontlegs">
+                    <path class="frontlegs1" d="M162.89,120.91a6,6,0,0,0-7.65-3.68L151,118.72a6,6,0,0,0-3.68,7.65l10.57,30.18a8.25,8.25,0,1,0,16-3.65,5.94,5.94,0,0,0-.3-1.37Z" transform="translate(-1.58 -0.92)"/>
+                    <path class="frontlegs2" d="M175.77,120.08a6,6,0,0,0-7.48-4l-4.31,1.3a6,6,0,0,0-4,7.48l9.22,30.62a8.25,8.25,0,1,0,16.17-2.94,5.94,5.94,0,0,0-.24-1.38Z" transform="translate(-1.58 -0.92)"/>
+                  </g>
+                </svg>
+            </div>
+            <div class="logoani">Loading...</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/TweenMax.min.js"></script>
+    <script type="module" src="/src/kitty.js"></script>
+    <div id="bg">
+      <canvas id="c"></canvas>
+      <div id="bg-filter"></div>
+    </div>
+    <section id="intro">
+      <div id="perf-container">
+        <div id="perf">
+          <div id="cpu-data" class="perf-line">
+            <span class="blue-text">CPU</span>
+            <span id="cpu" class="yellow-text">13%</span>
+          </div>
+          <div id="gpu-data" class="perf-line">
+            <span id="gpu-name" class="green-text">GPU</span>
+            <span id="gpu" class="yellow-text">7%</span>
+          </div>
+          <div id="fps-data" class="perf-line">
+            <span class="red-text">FPS</span>
+            <span id="fps" class="yellow-text">60 FPS</span>
+          </div>
+          <div class="perf-line">
+            <span class="red-text">THREEJS</span>
+          </div>
+        </div>
+      </div>
+      <div id="kitty-note">
+        <span class="kitty-text big-text">OH LOOK A KITTY!!!🐈</span><br>
+        <span id="kitty-text-warning" class="kitty-text mid-text">It looks angry, do not move!</span><br>
+        <span class="kitty-text mid-text italic">Or scroll down if you dare...</span><br>
+      </div>
+    </section>
+
+    <main id="content">
+      <span class="sheet-input-label">If you’re reading this, you’re already in my dungeon. Please take a torch (log verbosity = debug).</span>
+      <span class="sheet-input-label"><br></span>
+      <div class="char-sheet">
+        <header class="sheet-top-info">
+          <div class="sheet-top-info-column">
+            <section class="sheet-border-block sheet-main-info-block">
+              <span class="sheet-border-block-corner top-left round-circle-big"></span>
+              <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+              <div class="sheet-input-container">
+                <span class="sheet-input">Konstantin Shkel</span>
+                <span class="sheet-input-label">Character Name</span>
+              </div>
+              <div class="sheet-row">
+                <div class="sheet-input-container">
+                  <span class="sheet-input">Engine dev.</span>
+                  <span class="sheet-input-label">Class</span>
+                </div>
+                <div class="sheet-input-container">
+                  <span class="sheet-input">Graphics</span>
+                  <span class="sheet-input-label">Subclass</span>
+                </div>
+              </div>
+              <div class="sheet-row">
+                <div class="sheet-input-container">
+                  <span class="sheet-input">Chaotic Good</span>
+                  <span class="sheet-input-label">Alignment</span>
+                </div>
+                <div class="sheet-input-container">
+                  <span class="sheet-input">(still) Human</span>
+                  <span class="sheet-input-label">Race</span>
+                </div>
+              </div>
+            </section>
+            <div class="sheet-experience">
+              <div class="sheet-input-container">
+                <span class="sheet-input">23</span>
+                <span class="sheet-input-label">Level</span>
+              </div>
+              <div class="sheet-input-container">
+                <span class="sheet-input">4.5Y</span>
+                <span class="sheet-input-label">Experience</span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-top-info-column">
+            <div class="sheet-armor-class">
+              <svg class="sheet-armor-class-shield" viewBox="0 0 88 108" fill="none">
+                <path d="M9 0.5L2 0.499999L5.5 2.5L9 0.5Z" fill="#A9A9AC" stroke="#A9A9AC" stroke-miterlimit="4.62751"></path>
+                <path d="M86 0.5L79 0.499999L82.5 2.5L86 0.5Z" fill="#A9A9AC" stroke="#A9A9AC" stroke-miterlimit="4.62751"></path>
+                <path d="M82.0019 1H6V68.5993C6 75.3239 40.466 107 44.0009 107C47.5359 107 82.0019 75.3239 82.0019 68.5993V1Z" fill="black" stroke="#A9A9AC" stroke-width="2"></path>
+              </svg>
+              <div class="sheet-armor-class-content">
+                <span class="sheet-input-label">Armor<br>Class</span>
+                <span class="sheet-input">18</span>
+                <span class="sheet-input-label">RAII<br>Plate</span>
+                <div class="sheet-checkbox-container">
+                  <div class="sheet-checkbox-check"></div>
+                </div>
+              </div>
+            </div>
+            <div class="sheet-border-block sheet-vitality">
+              <span class="sheet-border-block-corner top-right round-circle-big"></span>
+              <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+              <div class="sheet-vitality-segment">
+                <span class="sheet-input-label">Hitpoints</span>
+                <div class="sheet-vitality-container">
+                  <div class="sheet-vitality-column">
+                    <span class="sheet-input">42</span>
+                    <span class="sheet-input-label">Current</span>
+                  </div>
+                  <span class="sheet-vitality-divider"></span>
+                  <div class="sheet-vitality-column">
+                    <span class="sheet-input">42</span>
+                    <span class="sheet-input-label">Max</span>
+                  </div>
+                </div>
+              </div>
+              <div class="sheet-vitality-segment">
+                <span class="sheet-input-label">Heal</span>
+                <div class="sheet-vitality-container">
+                  <div class="sheet-vitality-column">
+                    <div class="sheet-input-container">
+                      <span class="sheet-input">Coffee</span>
+                      <span class="sheet-input-label">Quick</span>
+                    </div>
+                    <div class="sheet-input-container">
+                      <span class="sheet-input">Successful profile</span>
+                      <span class="sheet-input-label">Long</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+        <section class="sheet-divider">
+          <span class="sheet-divider-decoration"></span>
+        </section>
+        <main class="sheet-main">
+          <div class="sheet-column-stats">
+            <div class="sheet-stats">
+              <div class="sheet-stats-column">
+                <div class="sheet-border-block sheet-proficiency">
+                  <span class="sheet-border-block-corner top-left round-circle-big"></span>
+                  <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                  <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                  <span class="sheet-input-label">Proficiency Bonus</span>
+                  <div class="sheet-proficiency-container">
+                    <div class="sheet-border-block sheet-proficiency-value-container">
+                      <span class="sheet-border-block-corner bottom-left round"></span>
+                      <span class="sheet-border-block-corner bottom-right round"></span>
+                      <span class="sheet-input">+2</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="sheet-border-block sheet-ability">
+                  <span class="sheet-border-block-corner top-left round"></span>
+                  <span class="sheet-border-block-corner top-right round"></span>
+                  <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                  <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                  <span class="sheet-input-label">Throughput</span>
+                  <div class="sheet-ability-modifier-score">
+                    <div class="sheet-ability-modifier-container">
+                      <div class="sheet-ability-modifier-circle">
+                        <span class="sheet-input">+0</span>
+                      </div>
+                      <span class="sheet-input-label">Modifier</span>
+                    </div>
+                    <div class="sheet-ability-score-container">
+                      <span class="sheet-ability-score sheet-input">10</span>
+                      <span class="sheet-input-label">Score</span>
+                    </div>
+                  </div>
+                  <div class="sheet-ability-saves-container">
+                    <div class="sheet-skill-container">
+                      <div class="sheet-checkbox-container-round">
+                      </div>
+                      <div class="sheet-skill">
+                        <span class="sheet-input-label">+0</span>
+                        <span class="sheet-input-label">Saving throw</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                      <div class="sheet-checkbox-check-round"></div>
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+2</span>
+                      <span class="sheet-input-label">Legacy code</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="sheet-border-block sheet-ability">
+                  <span class="sheet-border-block-corner top-left round"></span>
+                  <span class="sheet-border-block-corner top-right round"></span>
+                  <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                  <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                  <span class="sheet-input-label">Reflexes</span>
+                  <div class="sheet-ability-modifier-score">
+                    <div class="sheet-ability-modifier-container">
+                      <div class="sheet-ability-modifier-circle">
+                        <span class="sheet-input">+3</span>
+                      </div>
+                      <span class="sheet-input-label">Modifier</span>
+                    </div>
+                    <div class="sheet-ability-score-container">
+                      <span class="sheet-ability-score sheet-input">16</span>
+                      <span class="sheet-input-label">Score</span>
+                    </div>
+                  </div>
+                  <div class="sheet-ability-saves-container">
+                    <div class="sheet-skill-container">
+                      <div class="sheet-checkbox-container-round">
+                      </div>
+                      <div class="sheet-skill">
+                        <span class="sheet-input-label">+3</span>
+                        <span class="sheet-input-label">Saving throw</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                      <div class="sheet-checkbox-check-round"></div>
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+5</span>
+                      <span class="sheet-input-label">Debugging</span>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+3</span>
+                      <span class="sheet-input-label">Hotfixes</span>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+3</span>
+                      <span class="sheet-input-label">Fast typing</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="sheet-border-block sheet-ability">
+                  <span class="sheet-border-block-corner top-left round"></span>
+                  <span class="sheet-border-block-corner top-right round"></span>
+                  <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                  <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                  <span class="sheet-input-label">Uptime</span>
+                  <div class="sheet-ability-modifier-score">
+                    <div class="sheet-ability-modifier-container">
+                      <div class="sheet-ability-modifier-circle">
+                        <span class="sheet-input">+3</span>
+                      </div>
+                      <span class="sheet-input-label">Modifier</span>
+                    </div>
+                    <div class="sheet-ability-score-container">
+                      <span class="sheet-ability-score sheet-input">17</span>
+                      <span class="sheet-input-label">Score</span>
+                    </div>
+                  </div>
+                  <div class="sheet-ability-saves-container">
+                    <div class="sheet-skill-container">
+                      <div class="sheet-checkbox-container-round">
+                      </div>
+                      <div class="sheet-skill">
+                        <span class="sheet-input-label">+3</span>
+                        <span class="sheet-input-label">Saving throw</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                      <div class="sheet-checkbox-check-round"></div>
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+5</span>
+                      <span class="sheet-input-label">Night owl</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="sheet-stats-column">
+                <div class="sheet-border-block sheet-ability">
+                  <span class="sheet-border-block-corner top-left round"></span>
+                  <span class="sheet-border-block-corner top-right round"></span>
+                  <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                  <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                  <span class="sheet-input-label">Systems Knowledge</span>
+                  <div class="sheet-ability-modifier-score">
+                    <div class="sheet-ability-modifier-container">
+                      <div class="sheet-ability-modifier-circle">
+                        <span class="sheet-input">+4</span>
+                      </div>
+                      <span class="sheet-input-label">Modifier</span>
+                    </div>
+                    <div class="sheet-ability-score-container">
+                      <span class="sheet-ability-score sheet-input">18</span>
+                      <span class="sheet-input-label">Score</span>
+                    </div>
+                  </div>
+                  <div class="sheet-ability-saves-container">
+                    <div class="sheet-skill-container">
+                      <div class="sheet-checkbox-container-round">
+                        <div class="sheet-checkbox-check-round"></div>
+                      </div>
+                      <div class="sheet-skill">
+                        <span class="sheet-input-label">+6</span>
+                        <span class="sheet-input-label">Saving throw</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+4</span>
+                      <span class="sheet-input-label">Rendering pipeline</span>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                      <div class="sheet-checkbox-check-round"></div>
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+6</span>
+                      <span class="sheet-input-label">Operating systems</span>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+4</span>
+                      <span class="sheet-input-label">RAII</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="sheet-border-block sheet-ability">
+                  <span class="sheet-border-block-corner top-left round"></span>
+                  <span class="sheet-border-block-corner top-right round"></span>
+                  <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                  <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                  <span class="sheet-input-label">Judgment</span>
+                  <div class="sheet-ability-modifier-score">
+                    <div class="sheet-ability-modifier-container">
+                      <div class="sheet-ability-modifier-circle">
+                        <span class="sheet-input">+2</span>
+                      </div>
+                      <span class="sheet-input-label">Modifier</span>
+                    </div>
+                    <div class="sheet-ability-score-container">
+                      <span class="sheet-ability-score sheet-input">15</span>
+                      <span class="sheet-input-label">Score</span>
+                    </div>
+                  </div>
+                  <div class="sheet-ability-saves-container">
+                    <div class="sheet-skill-container">
+                      <div class="sheet-checkbox-container-round">
+                      </div>
+                      <div class="sheet-skill">
+                        <span class="sheet-input-label">+2</span>
+                        <span class="sheet-input-label">Saving throw</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+2</span>
+                      <span class="sheet-input-label">Trade-offs</span>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+2</span>
+                      <span class="sheet-input-label">Backlog</span>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+2</span>
+                      <span class="sheet-input-label">Smell detection</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="sheet-border-block sheet-ability">
+                  <span class="sheet-border-block-corner top-left round"></span>
+                  <span class="sheet-border-block-corner top-right round"></span>
+                  <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                  <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                  <span class="sheet-input-label">Communication</span>
+                  <div class="sheet-ability-modifier-score">
+                    <div class="sheet-ability-modifier-container">
+                      <div class="sheet-ability-modifier-circle">
+                        <span class="sheet-input">+1</span>
+                      </div>
+                      <span class="sheet-input-label">Modifier</span>
+                    </div>
+                    <div class="sheet-ability-score-container">
+                      <span class="sheet-ability-score sheet-input">12</span>
+                      <span class="sheet-input-label">Score</span>
+                    </div>
+                  </div>
+                  <div class="sheet-ability-saves-container">
+                    <div class="sheet-skill-container">
+                      <div class="sheet-checkbox-container-round">
+                      </div>
+                      <div class="sheet-skill">
+                        <span class="sheet-input-label">+1</span>
+                        <span class="sheet-input-label">Saving throw</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                      <div class="sheet-checkbox-check-round"></div>
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+3</span>
+                      <span class="sheet-input-label">Documentation</span>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+1</span>
+                      <span class="sheet-input-label">Performance</span>
+                    </div>
+                  </div>
+                  <div class="sheet-skill-container">
+                    <div class="sheet-checkbox-container-round">
+                    </div>
+                    <div class="sheet-skill">
+                      <span class="sheet-input-label">+1</span>
+                      <span class="sheet-input-label">Interviews</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sheet-border-block sheet-proficiencies">
+              <span class="sheet-border-block-corner top-right cut"></span>
+              <span class="sheet-border-block-corner bottom-right cut"></span>
+              <span class="sheet-input-label">Equipment proficiencies</span>
+              <div class="sheet-proficiencies-selector-container">
+                <div class="sheet-proficiencies-selector-line">
+                  <span class="sheet-input-label">C++  </span>
+                  <div class="sheet-proficiencies-selector-line-choice">
+                    <div class="sheet-checkbox-container">
+                      <div class="sheet-checkbox-check"></div>
+                    </div>
+                    <span class="sheet-input-label">Junior</span>
+                  </div>
+                  <div class="sheet-proficiencies-selector-line-choice">
+                    <div class="sheet-checkbox-container">
+                      <div class="sheet-checkbox-check"></div>
+                    </div>
+                    <span class="sheet-input-label">Middle</span>
+                  </div>
+                  <div class="sheet-proficiencies-selector-line-choice">
+                    <div class="sheet-checkbox-container">
+                    </div>
+                    <span class="sheet-input-label">Senior</span>
+                  </div>
+                </div>
+                <div class="sheet-proficiencies-selector-line">
+                  <span class="sheet-input-label">Debug</span>
+                  <div class="sheet-proficiencies-selector-line-choice">
+                    <div class="sheet-checkbox-container">
+                      <div class="sheet-checkbox-check"></div>
+                    </div>
+                    <span class="sheet-input-label">C++</span>
+                  </div>
+                  <div class="sheet-proficiencies-selector-line-choice">
+                    <div class="sheet-checkbox-container">
+                      <div class="sheet-checkbox-check"></div>
+                    </div>
+                    <span class="sheet-input-label">Shaders</span>
+                  </div>
+                  <div class="sheet-proficiencies-selector-line-choice">
+                    <div class="sheet-checkbox-container">
+                    </div>
+                    <span class="sheet-input-label">Drivers</span>
+                  </div>
+                  <div class="sheet-proficiencies-selector-line-choice">
+                    <div class="sheet-checkbox-container">
+                      <div class="sheet-checkbox-check"></div>
+                    </div>
+                    <span class="sheet-input-label">Perf</span>
+                  </div>
+                </div>
+              </div>
+              <span class="sheet-input-label">Equipment training</span>
+              <div class="sheet-proficiencies-list">
+                <div class="sheet-proficiencies-selector-line-choice">
+                  <div class="sheet-checkbox-container">
+                    <div class="sheet-checkbox-check"></div>
+                  </div>
+                  <span class="sheet-input-label">C++</span>
+                </div>
+                <div class="sheet-proficiencies-selector-line-choice">
+                  <div class="sheet-checkbox-container">
+                    <div class="sheet-checkbox-check"></div>
+                  </div>
+                  <span class="sheet-input-label">Rust</span>
+                </div>
+                <div class="sheet-proficiencies-selector-line-choice">
+                  <div class="sheet-checkbox-container">
+                    <div class="sheet-checkbox-check"></div>
+                  </div>
+                  <span class="sheet-input-label">Vulkan</span>
+                </div>
+                <div class="sheet-proficiencies-selector-line-choice">
+                  <div class="sheet-checkbox-container">
+                    <div class="sheet-checkbox-check"></div>
+                  </div>
+                  <span class="sheet-input-label">RenderDoc</span>
+                </div>
+                <div class="sheet-proficiencies-selector-line-choice">
+                  <div class="sheet-checkbox-container">
+                    <div class="sheet-checkbox-check"></div>
+                  </div>
+                  <span class="sheet-input-label">perf & gdb</span>
+                </div>
+                <div class="sheet-proficiencies-selector-line-choice">
+                  <div class="sheet-checkbox-container">
+                    <div class="sheet-checkbox-check"></div>
+                  </div>
+                  <span class="sheet-input-label">CMake</span>
+                </div>
+                <div class="sheet-proficiencies-selector-line-choice">
+                  <div class="sheet-checkbox-container">
+                    <div class="sheet-checkbox-check"></div>
+                  </div>
+                  <span class="sheet-input-label">CI/CD</span>
+                </div>
+              </div>
+            </div>
+            <div class="sheet-border-block sheet-skills">
+              <span class="sheet-border-block-corner top-right cut"></span>
+              <span class="sheet-border-block-corner bottom-left round-circle-big"></span>
+              <span class="sheet-input-label">Skills</span>
+              <div class="sheet-skills-list">
+                <div class="sheet-skills-line">
+                  <span class="sheet-input-label bold">Arcana:<br></span>
+                  <span class="sheet-input-label">Vulkan, graphics pipeline, shaders<br><br></span>
+                </div>
+                <div class="sheet-skills-line">
+                  <span class="sheet-input-label bold">Investigation:<br></span>
+                  <span class="sheet-input-label">root-cause analysis, perf profiling, flamegraphs<br><br></span>
+                </div>
+                <div class="sheet-skills-line">
+                  <span class="sheet-input-label bold">Stealth:<br></span>
+                  <span class="sheet-input-label">finding heisenbugs without scaring them away<br><br></span>
+                </div>
+                <div class="sheet-skills-line">
+                  <span class="sheet-input-label bold">Survival:<br></span>
+                  <span class="sheet-input-label">Linux debugging in production environments<br><br></span>
+                </div>
+                <div class="sheet-skills-line">
+                  <span class="sheet-input-label bold">Animal Handling:<br></span>
+                  <span class="sheet-input-label">GPUs, drivers, and CI runners<br><br></span>
+                </div>
+                <div class="sheet-skills-line">
+                  <span class="sheet-input-label bold">Sleight of Hand:<br></span>
+                  <span class="sheet-input-label">linking errors, dependency wrangling<br></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-column-main">
+            <div class="sheet-survival">
+              <div class="sheet-border-block sheet-survival-block">
+                <span class="sheet-border-block-corner top-left round-circle-big"></span>
+                <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                <span class="sheet-input-label">Initiative</span>
+                <span class="sheet-input sheet-survival-content">+3</span>
+              </div>
+              <div class="sheet-border-block sheet-survival-block">
+                <span class="sheet-border-block-corner top-left round-circle-big"></span>
+                <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                <span class="sheet-input-label">Sprint</span>
+                <span class="sheet-input sheet-survival-content">2w</span>
+              </div>
+              <div class="sheet-border-block sheet-survival-block">
+                <span class="sheet-border-block-corner top-left round-circle-big"></span>
+                <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                <span class="sheet-input-label">Climb</span>
+                <span class="sheet-input-label sheet-survival-content">Walls of<br>tech debt</span>
+              </div>
+              <div class="sheet-border-block sheet-survival-block">
+                <span class="sheet-border-block-corner top-left round-circle-big"></span>
+                <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                <span class="sheet-input-label">Passive perception</span>
+                <span class="sheet-input sheet-survival-content">17</span>
+              </div>
+              <div class="sheet-border-block sheet-survival-block">
+                <span class="sheet-border-block-corner top-left round-circle-big"></span>
+                <span class="sheet-border-block-corner bottom-left cut-triangle"></span>
+                <span class="sheet-border-block-corner bottom-right cut-triangle"></span>
+                <span class="sheet-input-label">Background</span>
+                <span class="sheet-input-label sheet-survival-content">Raised by Linux<br>error messages</span>
+              </div>
+            </div>
+            <div class="sheet-border-block sheet-weapons">
+              <span class="sheet-border-block-corner top-left cut"></span>
+              <span class="sheet-border-block-corner bottom-left cut"></span>
+              <span class="sheet-input-label bold">Weapons and attack spells</span>
+              <div class="sheet-weapons-container">
+                <div class="sheet-weapons-column">
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Name</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Profiling strike</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Build breaker</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Test intimidation</span>
+                  </div>
+                </div>
+                <div class="sheet-weapons-column">
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Hit</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">+7</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Critical</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Bonus action</span>
+                  </div>
+                </div>
+                <div class="sheet-weapons-column">
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Damage type</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">1-5ms/frame</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">1/include</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">1/mental</span>
+                  </div>
+                </div>
+                <div class="sheet-weapons-column">
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Notes</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Based on the moon phase</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Reveals the one include that ruined everything</span>
+                  </div>
+                  <div class="sheet-weapons-cell">
+                    <span class="sheet-input-label">Stares at CI until it behaves</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sheet-border-block sheet-spells">
+              <span class="sheet-border-block-corner top-left cut"></span>
+              <span class="sheet-input-label center">Prepared spells</span>
+              <table class="sheet-spells-table">
+                <tr>
+                  <td colspan="2" class="sheet-input-label center">Cantrips</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">git bisect</td>
+                  <td class="sheet-input-label">Reveals the root of the Evil</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">printf Debugging</td>
+                  <td class="sheet-input-label">Ancient magic, still works</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">Shader Nudge</td>
+                  <td class="sheet-input-label">Adjusts one float, changes reality</td>
+                </tr>
+                <tr>
+                  <td colspan="2" class="sheet-input-label center">Level 1</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">Hot Reload Ritual</td>
+                  <td class="sheet-input-label">Faster iteration, slight chance of summoning demons</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">Fix Build</td>
+                  <td class="sheet-input-label">Consumes 1 hour and 1 sanity. Fixes build, though</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">RenderDoc Vision</td>
+                  <td class="sheet-input-label">Sees through materials and lies</td>
+                </tr>
+                <tr>
+                  <td colspan="2" class="sheet-input-label center">Level 2</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">Descriptor Set Summoning</td>
+                  <td class="sheet-input-label">Binds resources from the Abyss</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">Regression Smite</td>
+                  <td class="sheet-input-label">Adds tests, prevents future summoning</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">CI Blessing</td>
+                  <td class="sheet-input-label">Allies gain +2 "it passes on my machine"</td>
+                </tr>
+                <tr>
+                  <td colspan="2" class="sheet-input-label center">Level 3</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">Performance Exorcism</td>
+                  <td class="sheet-input-label">Banishes stutters, sometimes also features</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">Let There Be Light</td>
+                  <td class="sheet-input-label">Makes an object shine. Does not alert performance demons</td>
+                </tr>
+                <tr>
+                  <td class="sheet-input-label bold">Driver Appeasement Ceremony</td>
+                  <td class="sheet-input-label">Prevents spontaneous GPU tantrums</td>
+                </tr>
+              </table>
+            </div>
+            <div class="sheet-feats-inventory">
+              <div class="sheet-border-block sheet-feats">
+                <span class="sheet-border-block-corner top-left cut"></span>
+                <span class="sheet-border-block-corner top-right cut"></span>
+                <span class="sheet-input-label center">Class features</span>
+                <div class="sheet-feats-container">
+                  <span class="sheet-input-label bold">Regression Smite</span>
+                  <span class="sheet-input-label wrap">When a bug is slain, immediately creates 3–7 unit tests to prevent resurrection.</span>
+                  <span class="sheet-input-label"><br></span>
+                  <span class="sheet-input-label bold">RAII Ward</span>
+                  <span class="sheet-input-label wrap">Automatically closes doors behind itself: files, handles, and emotional availability.</span>
+                  <span class="sheet-input-label"><br></span>
+                  <span class="sheet-input-label bold">Profiler’s Third Eye</span>
+                  <span class="sheet-input-label wrap">Can see invisible enemies: wrong descriptors, stalls, and "why is it slower on Wednesdays?"</span>
+                  <span class="sheet-input-label"><br></span>
+                  <span class="sheet-input-label bold">Summon Debug View</span>
+                  <span class="sheet-input-label wrap">At will: toggles Normals / Albedo / Roughness / Wireframe / "What Is Even Happening".</span>
+                  <span class="sheet-input-label"><br></span>
+                  <span class="sheet-input-label bold">Pact of Determinism</span>
+                  <span class="sheet-input-label wrap">Swore an oath: "If it can’t be reproduced, it doesn’t exist." (This has made enemies.)</span>
+                </div>
+              </div>
+              <div class="sheet-border-block sheet-inventory">
+                <span class="sheet-border-block-corner top-left cut"></span>
+                <span class="sheet-border-block-corner top-right cut"></span>
+                <span class="sheet-input-label center">Inventory</span>
+                <div class="sheet-inventory-container">
+                  <span class="sheet-input-label wrap">Rubber Duck of Peer Review (rare, legendary)</span>
+                  <span class="sheet-input-label"><br></span>
+                  <span class="sheet-input-label wrap">Scroll of StackOverflow (tattered, cursed)</span>
+                  <span class="sheet-input-label"><br></span>
+                  <span class="sheet-input-label wrap">Bag of Holding (filled with screenshots of profiler)</span>
+                  <span class="sheet-input-label"><br></span>
+                  <span class="sheet-input-label wrap">Cat Familiar (main character; judges all code)</span>
+                  <span class="sheet-input-label"><br></span>
+                  <span class="sheet-input-label wrap">Emergency Coffee Potion x3</span>
+                  <span class="sheet-input-label"><br></span>
+                  <span class="sheet-input-label wrap">One (1) perfectly working shader (kept in a locked box)</span>
+                </div>
+              </div>
+            </div>
+            <div class="sheet-personality">
+              <div class="sheet-border-block sheet-personality-block">
+                <span class="sheet-border-block-corner top-left cut"></span>
+                <span class="sheet-border-block-corner top-right cut"></span>
+                <span class="sheet-input-label bold center">Ideal</span>
+                <span class="sheet-input-label wrap">Fast and correct is possible (I've seen it in visions!)</span>
+              </div>
+              <div class="sheet-border-block sheet-personality-block">
+                <span class="sheet-border-block-corner top-left cut"></span>
+                <span class="sheet-border-block-corner top-right cut"></span>
+                <span class="sheet-input-label bold center">Bond</span>
+                <span class="sheet-input-label wrap">Will not let the shader compiler win</span>
+              </div>
+              <div class="sheet-border-block sheet-personality-block">
+                <span class="sheet-border-block-corner top-left cut"></span>
+                <span class="sheet-border-block-corner top-right cut"></span>
+                <span class="sheet-input-label bold center">Flaw</span>
+                <span class="sheet-input-label wrap">Can optimize the wrong thing with terrifying enthusiasm</span>
+              </div>
+              <div class="sheet-border-block sheet-personality-block">
+                <span class="sheet-border-block-corner top-left cut"></span>
+                <span class="sheet-border-block-corner top-right cut"></span>
+                <span class="sheet-input-label bold center">Quirk</span>
+                <span class="sheet-input-label wrap">Apologizes to inanimate objects before recompiling</span>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+      <footer class="footer">
+        <span class="sheet-input-label footer-message"><br>Summon me by leaving a message!</span>
+        <div class="contact-icons">
+          <a href="mailto:ykyc!meny@pcho.la"><img src="/static/ContactEmail.svg" width="50px"></a>
+          <a href="https://t.me/Myp3a"><img src="/static/ContactTelegram.svg" width="50px"></a>
+          <a href="https://github.com/Myp3a"><img src="/static/ContactGithub.svg" width="50px"></a>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
