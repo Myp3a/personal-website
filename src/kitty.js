@@ -1,4 +1,6 @@
-import {TweenMax, TimelineMax} from "/src/TweenMax.min.js";
+import gsap from "gsap";
+const TweenMax = gsap;
+const TimelineMax = gsap.timeline;
 
 let kitty = () => {
 	const cat = document.querySelector('.cat');
